@@ -426,6 +426,11 @@ code.copy:hover { border-color: var(--accent); color: var(--accent); }
   .form-row { grid-template-columns: 1fr; }
 }
 
-/* founder-id: Rupiah amounts never break mid-number */
-.t td.r, .md td { white-space: nowrap; }
+/* founder-id: Rupiah amounts never break mid-number, but long text in a value
+   cell wraps instead of running over the next column (the business profile
+   puts sentences in td.r). break-word only splits a word that cannot fit on a
+   line of its own, so "Rp6.807.500" stays whole. Numeric cells in markdown
+   tables stay on one line: .md tables scroll sideways rather than overlap. */
+.t td.r, .md td { white-space: normal; overflow-wrap: break-word; }
+.md td.r { white-space: nowrap; }
 .md table { display: block; overflow-x: auto; }

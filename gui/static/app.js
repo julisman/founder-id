@@ -226,7 +226,7 @@
     h += '<div class="card"><h2>' + esc(t("Board conditions")) + "</h2>" + checklist(st.checklist) + "</div></div>";
     if (st.profile) h += '<div class="card" style="margin-top:14px"><div class="card-head"><h2>' + esc(t("Business profile")) + '</h2><a class="btn sm" href="#/p/' + S.pid + '/docs/profile.md">profile.md</a></div>' +
       '<p class="muted" style="font-size:12px;margin-top:-4px">' + esc(t("Written by founder-plan from the numbers. The run skills read their targets and alert thresholds here.")) + '</p><div class="grid g3">' +
-      st.profile.map(sec => '<div><h3>' + esc(sec.section) + '</h3><table class="t">' + sec.rows.map(([k, v]) => "<tr><td>" + esc(k) + '</td><td class="r' + (v.trim() === "?" || /\?/.test(v) ? " muted" : "") + '">' +
+      st.profile.map(sec => '<div><h3>' + esc(sec.section) + '</h3><table class="t kv">' + sec.rows.map(([k, v]) => "<tr><td>" + esc(k) + '</td><td class="r' + (v.trim() === "?" || /\?/.test(v) ? " muted" : "") + '">' +
         esc(v) + "</td></tr>").join("") + "</table></div>").join("") + "</div></div>";
     if (st.run_summary) h += '<div class="banner info" style="margin-top:14px"><span>' + esc(t("After opening: {s}", { s: st.run_summary })) +
       '</span><a class="btn sm" href="#/p/' + S.pid + '/run">' + esc(t("Open")) + "</a></div>";

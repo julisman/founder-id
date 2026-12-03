@@ -426,6 +426,20 @@ code.copy:hover { border-color: var(--accent); color: var(--accent); }
   .form-row { grid-template-columns: 1fr; }
 }
 
-/* founder-id: Rupiah amounts never break mid-number */
-.t td.r, .md td { white-space: nowrap; }
+/* founder-id: Rupiah amounts never break mid-number, but long text in a value
+   cell wraps instead of running over the next column (the business profile
+   puts sentences in td.r). break-word only splits a word that cannot fit on a
+   line of its own, so "Rp6.807.500" stays whole. Numeric cells in markdown
+   tables stay on one line: .md tables scroll sideways rather than overlap. */
+.t td.r, .md td { white-space: normal; overflow-wrap: break-word; }
+.md td.r { white-space: nowrap; }
 .md table { display: block; overflow-x: auto; }
+/* label / value tables (the business profile): fixed columns so a long value
+   can never push past its own table, and the label keeps a readable width */
+table.kv { table-layout: fixed; }
+table.kv td { vertical-align: top; }
+table.kv td:first-child { width: 40%; color: var(--ink-2); }
+table.kv td.r { font-size: 12.5px; line-height: 1.5; }
+/* three of them side by side need room: two columns on a laptop, one on a phone */
+@media (max-width: 1180px) { .g3:has(> div > table.kv) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .g3:has(> div > table.kv) { grid-template-columns: minmax(0, 1fr); } }
